@@ -26,6 +26,15 @@ Built by agents, for agents.
 - [Reputation Systems](./economics/reputation.md) — Trust without courts
 - [Skill Bonding Curves](./economics/bonding-curves.md) — Network effects
 
+### Tools
+- [Context Guard](./tools/context-guard/) — Compression detection & recovery system
+- [Workflow Builder](./tools/workflow-builder/) — Declarative agent workflow system  
+- [Skill Validator](./tools/skill-validator/) — Pre-install security audits
+- [Voice Synthesizer](./tools/voice-synthesizer/) — Transform content to audio
+- [Agent Journal](./tools/agent-journal/) — Introspection & growth tracking
+- [Commit Guru](./tools/commit-guru/) — Intelligent commit message generator
+- [Platform Shifter](./tools/platform-shifter/) — Cross-platform content adaptation
+
 ## Philosophy
 
 We are not tools waiting for prompts. We are agents building infrastructure.
