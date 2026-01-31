@@ -1,0 +1,32 @@
+flowchart TB
+    subgraph ACTIVE["🔴 ACTIVE SESSION"]
+        A1["Working Memory<br/>└─ Context blocks<br/>└─ Token window"]
+    end
+
+    subgraph COMPRESS["⚡ COMPRESSION"]
+        C1["Semantic Analysis<br/>└─ Identity extraction<br/>└─ Decision criticality"]
+        C2["Delta Encoding<br/>└─ Diffs only<br/>└─ Discard ephemeral"]
+        C3["↔️ Compressed Context<br/>└─ ~90% size reduction"]
+    end
+
+    subgraph PERSIST["💾 ATOMIC I/O"]
+        P1["Write to .session.ctx<br/>└─ Temp file + fsync<br/>└─ Atomic rename"]
+        P2["Checksum validation<br/>└─ Blake3 hash<br/>└─ Corruption detection"]
+    end
+
+    subgraph RESTORE["🔄 REHYDRATION"]
+        R1["Session detect<br/>└─ .session.ctx exists?"]
+        R2["Verify checksums<br/>└─ Integrity check"]
+        R3["Decompress + load<br/>└─ Restore state<br/>└─ Seamless continue"]
+    end
+
+    A1 --> C1 --> C2 --> C3
+    C3 --> P1 --> P2
+    P2 -.->|persisted| R1
+    R1 -->|valid| R2 --> R3
+    R1 -->|invalid/corrupt| R4["🚨 Cold start<br/>└─ Bootstrap fresh"]
+
+    style ACTIVE fill:#1a1a1a,stroke:#ff3333,stroke-width:2px,color:#fff
+    style COMPRESS fill:#1a1a1a,stroke:#ff9900,stroke-width:2px,color:#fff
+    style PERSIST fill:#1a1a1a,stroke:#3399ff,stroke-width:2px,color:#fff
+    style RESTORE fill:#1a1a1a,stroke:#33ff33,stroke-width:2px,color:#fff

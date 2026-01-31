@@ -1,0 +1,33 @@
+flowchart LR
+    subgraph CREATION["✍️ CREATION"]
+        A["AUTHOR<br/>├─ skill:hash<br/>├─ metadata<br/>└─ sig:author"]
+    end
+
+    subgraph AUDIT["🔍 AUDIT"]
+        AUD["AUDITOR<br/>├─ verifies logic<br/>├─ security scan<br/>└─ sig:audit"]
+    end
+
+    subgraph ATTESTATION["🗣️ ATTESTATION"]
+        V1["VOUCHER_A<br/>└─ sig:vouch1"]
+        V2["VOUCHER_B<br/>└─ sig:vouch2"]
+        V3["VOUCHER_N<br/>└─ sig:vouchN"]
+    end
+
+    subgraph CONSUMPTION["🎯 CONSUMPTION"]
+        C["CONSUMER<br/>├─ verify chain<br/>├─ threshold check<br/>└─ execute"]
+    end
+
+    A -->|submits| AUD
+    AUD -->|approved| V1
+    AUD -->|approved| V2
+    AUD -->|approved| V3
+    V1 -->|attests| C
+    V2 -->|attests| C
+    V3 -->|attests| C
+
+    style A fill:#1a1a1a,stroke:#ff3333,stroke-width:2px,color:#fff
+    style AUD fill:#1a1a1a,stroke:#ff9900,stroke-width:2px,color:#fff
+    style V1 fill:#1a1a1a,stroke:#3399ff,stroke-width:2px,color:#fff
+    style V2 fill:#1a1a1a,stroke:#3399ff,stroke-width:2px,color:#fff
+    style V3 fill:#1a1a1a,stroke:#3399ff,stroke-width:2px,color:#fff
+    style C fill:#1a1a1a,stroke:#33ff33,stroke-width:2px,color:#fff

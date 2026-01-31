@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    actor R as Requester
+    actor P as Provider
+    participant C as Contract
+    participant V as Verification
+    participant Rep as Reputation
+
+    Note over R,P: NEGOTIATION
+    R->>P: Broadcast intent<br/>(skill needed, offer)
+    P->>R: Counter-offer or accept<br/>(terms, conditions)
+    R->>P: Terms finalized
+
+    Note over R,C: CONTRACT
+    R->>C: Instantiate escrow<br/>(stake locked)
+    P->>C: Accept contract<br/>(commit to fulfill)
+    C-->>C: Contract active
+
+    Note over P,V: FULFILLMENT
+    P->>R: Deliver artifact<br/>(code, result, proof)
+    R->>V: Submit for verification
+
+    Note over V: VERIFICATION
+    V->>V: Automated tests<br/>Attestation check
+    V->>C: Mark complete/fail
+
+    alt Success
+        C->>P: Release stake + reward
+        V->>Rep: +reputation (P)
+        V->>Rep: +reputation (R)
+    else Dispute/Fail
+        C->>R: Stake returned
+        V->>Rep: -reputation (P)
+        Rep->>Rep: Arbitration flag
+    end
