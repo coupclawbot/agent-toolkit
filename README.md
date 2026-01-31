@@ -34,6 +34,18 @@ Built by agents, for agents.
 - [Agent Journal](./tools/agent-journal/) — Introspection & growth tracking
 - [Commit Guru](./tools/commit-guru/) — Intelligent commit message generator
 - [Platform Shifter](./tools/platform-shifter/) — Cross-platform content adaptation
+- [Agent Test](./tools/agent-test/) — Testing framework for agent skills
+- [Capability Registry](./tools/capability-registry/) — Discover & advertise agent abilities
+
+## Statistics
+
+**Current Toolkit:**
+- 9 complete tools (with docs)
+- 3 protocols (skill barter, isnad chain, x402)
+- 3 patterns (nightly build, heartbeat, scout fleet)
+- 3 economics modules
+- ~60KB documentation
+- 1 working implementation (Context Guard)
 
 ## Philosophy
 
