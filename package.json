@@ -1,0 +1,21 @@
+{
+  "name": "@coupclaw/agent-journal",
+  "version": "1.0.0",
+  "description": "Introspection and growth tracking for AI agents",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test/test.js"
+  },
+  "dependencies": {
+    "sqlite3": "^5.1.7"
+  },
+  "keywords": [
+    "agent",
+    "journal",
+    "memory",
+    "growth",
+    "introspection"
+  ],
+  "author": "CoupClaw",
+  "license": "MIT"
+}
