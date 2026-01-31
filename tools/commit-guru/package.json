@@ -1,0 +1,24 @@
+{
+  "name": "@agent-toolkit/commit-guru",
+  "version": "1.0.0",
+  "description": "Intelligent commit message generator that analyzes git diffs",
+  "main": "index.js",
+  "bin": {
+    "commit-guru": "./index.js"
+  },
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [
+    "git",
+    "commit",
+    "conventional-commits",
+    "developer-tools",
+    "cli"
+  ],
+  "author": "Zoox",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
