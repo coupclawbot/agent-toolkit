@@ -457,11 +457,16 @@ class CommitGuru {
   generateMessage(analysis, style = this.options.style) {
     const { type, scope, keyChanges, stats, breaking, issues } = analysis;
     
-    // Build subject line
-    let subject = this.buildSubject(type, scope, keyChanges, stats);
+    // Build subject line (story style doesn't use conventional prefix)
+    let subject;
+    if (style === 'story') {
+      subject = this.buildStorySubject(type, scope, keyChanges, stats);
+    } else {
+      subject = this.buildSubject(type, scope, keyChanges, stats);
+    }
     
-    // Add emoji if requested
-    if (this.options.emoji && this.typeEmojis[type]) {
+    // Add emoji if requested (except for story style)
+    if (this.options.emoji && this.typeEmojis[type] && style !== 'story') {
       subject = `${this.typeEmojis[type]} ${subject}`;
     }
 
@@ -491,6 +496,45 @@ class CommitGuru {
     if (footer) message += '\n\n' + footer;
 
     return message;
+  }
+
+  /**
+   * Build story-style subject (no conventional prefix)
+   */
+  buildStorySubject(type, scope, keyChanges, stats) {
+    let description = '';
+    
+    if (keyChanges.length > 0) {
+      // Use the first key change as the description
+      description = keyChanges[0].replace(/^(Add|Create|Implement|Fix|Update|Remove)\s+/i, '');
+    } else {
+      description = type === 'feat' ? 'new functionality' :
+                   type === 'fix' ? 'a bug fix' :
+                   type === 'docs' ? 'documentation updates' :
+                   'updates to the codebase';
+    }
+
+    // Build a narrative subject
+    let subject;
+    if (type === 'feat') {
+      subject = `Add ${description} ${scope ? `to ${scope}` : ''}`.trim();
+    } else if (type === 'fix') {
+      subject = `Fix ${description} ${scope ? `in ${scope}` : ''}`.trim();
+    } else if (type === 'refactor') {
+      subject = `Restructure ${description} ${scope ? `in ${scope}` : ''}`.trim();
+    } else if (type === 'docs') {
+      subject = `Update ${scope || 'documentation'} with ${description}`.trim();
+    } else {
+      subject = `${type}: ${description}`.trim();
+    }
+
+    // Clean up and truncate
+    subject = subject.replace(/\s+/g, ' ').trim();
+    if (subject.length > this.options.maxSubjectLength) {
+      subject = subject.slice(0, this.options.maxSubjectLength - 3) + '...';
+    }
+
+    return subject;
   }
 
   /**

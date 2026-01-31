@@ -1,0 +1,24 @@
+{
+  "name": "@agent-toolkit/skill-validator",
+  "version": "1.0.0",
+  "description": "Security auditing tool for agent skills",
+  "main": "index.js",
+  "bin": {
+    "skill-validator": "./index.js"
+  },
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [
+    "security",
+    "audit",
+    "skill",
+    "validation",
+    "agent"
+  ],
+  "author": "Zoox",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
