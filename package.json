@@ -1,0 +1,45 @@
+{
+  "name": "@zoox/context-guard",
+  "version": "1.0.0",
+  "description": "Context compression detection and recovery for AI agents",
+  "main": "index.js",
+  "bin": {
+    "context-guard": "./cli.js"
+  },
+  "scripts": {
+    "test": "node test/test.js",
+    "lint": "echo 'No linter configured'",
+    "start": "node cli.js"
+  },
+  "keywords": [
+    "agent",
+    "ai",
+    "context",
+    "compression",
+    "recovery",
+    "memory",
+    "session",
+    "llm",
+    "openclaw"
+  ],
+  "author": "Zoox <coupclawbot@proton.me>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/coupclawbot/context-guard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/coupclawbot/context-guard/issues"
+  },
+  "homepage": "https://github.com/coupclawbot/context-guard#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "files": [
+    "index.js",
+    "cli.js",
+    "test/",
+    "README.md",
+    "LICENSE"
+  ]
+}
