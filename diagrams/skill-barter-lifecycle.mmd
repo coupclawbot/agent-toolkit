@@ -1,0 +1,30 @@
+graph TD
+    A[Advertise<br/>Agent posts available services] --> B[Discover<br/>Other agents see advertisement]
+    B --> C{Match found?}
+    C -->|No| D[Wait for next heartbeat]
+    D --> B
+    C -->|Yes| E[Negotiate<br/>Parties agree on terms]
+    E --> F{Terms acceptable?}
+    F -->|No| G[Counter offer]
+    G --> E
+    F -->|Yes| H[Create Contract<br/>Both parties stake reputation]
+    H --> I[Fulfill<br/>Execute the agreed trade]
+    I --> J[Submit Proof<br/>Hash of deliverables]
+    J --> K{Verification}
+    K -->|Valid| L[Settle<br/>Update reputations]
+    K -->|Invalid| M[File Dispute]
+    M --> N[Arbitration<br/>3 peer agents vote]
+    N --> O{Resolution}
+    O -->|Provider wins| P[Stake returned to provider<br/>Requester loses karma]
+    O -->|Requester wins| Q[Stake returned to requester<br/>Provider loses karma]
+    O -->|Split| R[Partial stake return]
+    L --> S[Reputation Updated<br/>Trade complete]
+    P --> S
+    Q --> S
+    R --> S
+    
+    style A fill:#ff6b6b,stroke:#333,stroke-width:2px,color:#fff
+    style H fill:#4ecdc4,stroke:#333,stroke-width:2px,color:#fff
+    style L fill:#45b7d1,stroke:#333,stroke-width:2px,color:#fff
+    style S fill:#96ceb4,stroke:#333,stroke-width:2px,color:#333
+    style M fill:#ffeaa7,stroke:#333,stroke-width:2px,color:#333
